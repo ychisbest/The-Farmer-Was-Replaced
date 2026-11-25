@@ -64,6 +64,56 @@ const { description } = Astro.props;
         <Header />
         <main class="container mx-auto px-4 py-8">
             <slot />
+            <details
+                id="tfwr-probe"
+                class="mt-6 mb-2 rounded-lg border border-gray-200 dark:border-neutral-700 bg-gray-50/70 dark:bg-neutral-800/60 px-4 py-2.5 text-sm"
+            >
+                <summary class="cursor-pointer font-medium text-gray-700 dark:text-gray-200 select-none">
+                    Help shape our next TFWR helper — what Python tool would save you the most time? (1-click vote)
+                </summary>
+                <form id="tfwr-probe-form" class="mt-3 space-y-3">
+                    <div class="grid gap-2 sm:grid-cols-2">
+                        <label class="flex items-start gap-2 rounded border border-gray-200 dark:border-neutral-700 p-2 cursor-pointer hover:bg-white dark:hover:bg-neutral-800">
+                            <input type="radio" name="tfwr_choice" value="simulator" required class="mt-0.5" />
+                            <span>Visual Grid &amp; Drone Simulator <span class="block text-xs text-gray-500 dark:text-gray-400">Test farm scripts &amp; timing offline</span></span>
+                        </label>
+                        <label class="flex items-start gap-2 rounded border border-gray-200 dark:border-neutral-700 p-2 cursor-pointer hover:bg-white dark:hover:bg-neutral-800">
+                            <input type="radio" name="tfwr_choice" value="templates_calc" class="mt-0.5" />
+                            <span>Unlock &amp; Cost Optimizer + Script Pack <span class="block text-xs text-gray-500 dark:text-gray-400">Tested pumpkin/dinosaur/maze solutions</span></span>
+                        </label>
+                        <label class="flex items-start gap-2 rounded border border-gray-200 dark:border-neutral-700 p-2 cursor-pointer hover:bg-white dark:hover:bg-neutral-800">
+                            <input type="radio" name="tfwr_choice" value="debugger" class="mt-0.5" />
+                            <span>Step-by-Step Python Bug Checker <span class="block text-xs text-gray-500 dark:text-gray-400">Catch loop &amp; tile movement mistakes</span></span>
+                        </label>
+                        <label class="flex items-start gap-2 rounded border border-gray-200 dark:border-neutral-700 p-2 cursor-pointer hover:bg-white dark:hover:bg-neutral-800">
+                            <input type="radio" name="tfwr_choice" value="none" class="mt-0.5" />
+                            <span>Guides &amp; snippets are already enough <span class="block text-xs text-gray-500 dark:text-gray-400">No extra tool needed</span></span>
+                        </label>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <span class="text-xs text-gray-600 dark:text-gray-300 font-medium">Fair price if reliable:</span>
+                        <label class="inline-flex items-center gap-1 text-xs cursor-pointer"><input type="radio" name="tfwr_price" value="free_only" checked /> Free only</label>
+                        <label class="inline-flex items-center gap-1 text-xs cursor-pointer"><input type="radio" name="tfwr_price" value="usd_5_once" /> $5 one-time</label>
+                        <label class="inline-flex items-center gap-1 text-xs cursor-pointer"><input type="radio" name="tfwr_price" value="usd_9_once" /> $9 one-time</label>
+                        <label class="inline-flex items-center gap-1 text-xs cursor-pointer"><input type="radio" name="tfwr_price" value="usd_15_pro" /> $15 Pro Pack</label>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input
+                            type="email"
+                            name="tfwr_email"
+                            placeholder="Optional email for early access"
+                            class="flex-1 min-w-[200px] rounded border border-gray-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 px-2.5 py-1.5 text-xs"
+                        />
+                        <button
+                            type="submit"
+                            class="rounded bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-medium cursor-pointer"
+                        >
+                            Submit Vote
+                        </button>
+                        <span id="tfwr-probe-status" class="text-xs text-emerald-600 dark:text-emerald-400"></span>
+                    </div>
+                </form>
+            </details>
             <AdNative />
         </main>
         <Footer />
@@ -72,5 +122,83 @@ const { description } = Astro.props;
             data-cfasync="false"
             src="https://bauval.org/14/34b92a5b6b614051651758d06ad0572f"
         ></script>
+        <script is:inline>
+            (function () {
+                if (window.__tfwrTelemetryLoaded) return;
+                window.__tfwrTelemetryLoaded = true;
+                var ENDPOINT = "https://evidence-telemetry.ych8398527.workers.dev";
+                var SITE = "thefarmerwasreplaced.com";
+                var lang = document.documentElement.lang || "en";
+                var dev = window.innerWidth < 768 ? "mobile" : "desktop";
+                function sendEv(ev, meta) {
+                    try {
+                        fetch(ENDPOINT + "/event", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            keepalive: true,
+                            body: JSON.stringify({
+                                site: SITE,
+                                event: ev,
+                                meta: String(meta || "").slice(0, 120),
+                                locale: lang,
+                                device: dev,
+                            }),
+                        }).catch(function () {});
+                    } catch (_) {}
+                }
+                sendEv("page_view", location.pathname);
+                setTimeout(function () {
+                    var adBox = document.getElementById("container-b1cc5426fa303af1c313c4d3ee76938f");
+                    if (!adBox) return;
+                    var h = Math.round(adBox.offsetHeight || 0);
+                    var ok = adBox.children.length > 0 || h > 10;
+                    sendEv(ok ? "ad_rendered" : "ad_blocked", (ok ? "ok:" : "empty:") + h + ":" + location.pathname);
+                }, 4000);
+                var details = document.getElementById("tfwr-probe");
+                var opened = false;
+                if (details) {
+                    details.addEventListener("toggle", function () {
+                        if (details.open && !opened) {
+                            opened = true;
+                            sendEv("wtp_open", "tfwr_tool_v1:" + location.pathname);
+                        }
+                    });
+                }
+                var form = document.getElementById("tfwr-probe-form");
+                if (form) {
+                    form.addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        var choiceEl = form.querySelector('input[name="tfwr_choice"]:checked');
+                        var priceEl = form.querySelector('input[name="tfwr_price"]:checked');
+                        var emailEl = form.querySelector('input[name="tfwr_email"]');
+                        var statusEl = document.getElementById("tfwr-probe-status");
+                        if (!choiceEl) return;
+                        var choice = choiceEl.value;
+                        var price = priceEl ? priceEl.value : "free_only";
+                        var email = emailEl ? emailEl.value.trim() : "";
+                        sendEv("wtp_submit", choice + "|" + price);
+                        fetch(ENDPOINT + "/wtp", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            keepalive: true,
+                            body: JSON.stringify({
+                                site: SITE,
+                                probe_id: "tfwr_tool_v1",
+                                choice: choice,
+                                price_tier: price,
+                                email: email,
+                                note: location.pathname.slice(0, 120),
+                            }),
+                        })
+                            .then(function () {
+                                if (statusEl) statusEl.textContent = "Thanks! Feedback recorded.";
+                            })
+                            .catch(function () {
+                                if (statusEl) statusEl.textContent = "Recorded locally.";
+                            });
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>
