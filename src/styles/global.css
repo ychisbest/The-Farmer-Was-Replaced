@@ -19,3 +19,91 @@
 body {
     font-family: var(--font-sans);
 }
+
+#tfwr-py-next-step {
+    margin: 2rem auto;
+    width: 100%;
+    max-width: 56rem;
+    min-height: 90px;
+    border-radius: 0.875rem;
+    border: 1px solid #a7f3d0;
+    background: #ecfdf5;
+    color: #064e3b;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.dark #tfwr-py-next-step {
+    border-color: rgba(16, 185, 129, 0.35);
+    background: rgba(6, 78, 59, 0.25);
+    color: #ecfdf5;
+}
+
+.tfwr-py-copy {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.tfwr-py-badge {
+    display: inline-block;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #047857;
+    margin-bottom: 0.25rem;
+}
+
+.dark .tfwr-py-badge {
+    color: #6ee7b7;
+}
+
+.tfwr-py-title {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    color: #064e3b;
+}
+
+.dark .tfwr-py-title {
+    color: #f0fdf4;
+}
+
+.tfwr-py-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    margin: 0;
+    color: #065f46;
+}
+
+.dark .tfwr-py-desc {
+    color: #d1fae5;
+}
+
+.tfwr-py-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0.5rem;
+    background: #059669;
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    padding: 0.625rem 1rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.tfwr-py-cta:hover {
+    background: #047857;
+}
