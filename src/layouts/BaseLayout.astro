@@ -96,7 +96,8 @@ const { description } = Astro.props;
                         }).catch(function () {});
                     } catch (_) {}
                 }
-                function mountPyCard(adBox) {
+                var CARD_ID = "bootdev_rpg_v2";
+                function mountPyCard(adBox, trigger) {
                     if (document.getElementById("tfwr-py-next-step")) return;
                     var hostAside = adBox.closest ? adBox.closest("aside") : adBox.parentElement;
                     if (!hostAside) hostAside = adBox.parentElement;
@@ -105,36 +106,36 @@ const { description } = Astro.props;
                     var shortLang = String(lang || "en").toLowerCase().slice(0, 2);
                     var copyByLang = {
                         en: {
-                            badge: "NEXT STEP · REAL PYTHON",
-                            title: "Ready for full Python beyond the farm?",
-                            desc: "The game uses a simplified interpreter. Practice real CPython, algorithms & backend projects hands-on in your browser on Boot.dev.",
-                            cta: "Try Boot.dev Python Track →",
+                            badge: "> PYTHON RPG · FREE TO START",
+                            title: "Enjoy automating your farm with code? Play a full Python RPG next",
+                            desc: "Boot.dev turns real Python, algorithms & backend builds into interactive quests with XP and boss fights — right in your browser.",
+                            cta: "Start Free Python Quest →",
                         },
                         de: {
-                            badge: "NÄCHSTER SCHRITT · ECHTES PYTHON",
-                            title: "Bereit für echtes Python jenseits der Farm?",
-                            desc: "Das Spiel nutzt einen vereinfachten Interpreter. Übe echtes CPython, Algorithmen & Backend-Projekte interaktiv im Browser auf Boot.dev.",
-                            cta: "Boot.dev Python-Track testen →",
+                            badge: "> PYTHON-RPG · KOSTENLOS STARTEN",
+                            title: "Macht das Farm-Scripting Spaß? Spiel als Nächstes ein echtes Python-RPG",
+                            desc: "Boot.dev verwandelt echtes Python, Algorithmen & Backend-Projekte in interaktive Quests mit XP und Bosskämpfen — direkt im Browser.",
+                            cta: "Gratis Python-Quest starten →",
                         },
                         zh: {
-                            badge: "进阶一步 · 真实 Python 实战",
-                            title: "写完农场脚本，想进阶真实 Python 开发？",
-                            desc: "游戏内置的是简化解释器。在 Boot.dev 浏览器交互式刷题与项目中实战完整 CPython、算法与后端开发。",
-                            cta: "免费试学 Boot.dev Python →",
+                            badge: "> PYTHON RPG · 免费开玩",
+                            title: "写脚本停不下来？来玩把真实 Python 做成 RPG 闯关的编程课",
+                            desc: "Boot.dev 把完整 Python、算法与后端实战做成浏览器里的打怪升级任务（XP、连胜、Boss 战），免装环境直接免费开练。",
+                            cta: "免费开启 Python 闯关 →",
                         },
                         ru: {
-                            badge: "СЛЕДУЮЩИЙ ШАГ · НАСТОЯЩИЙ PYTHON",
-                            title: "Готовы перейти к настоящему Python после фермы?",
-                            desc: "В игре упрощённый интерпретатор. Практикуйте настоящий CPython, алгоритмы и бэкенд-проекты прямо в браузере на Boot.dev.",
-                            cta: "Попробовать курс Python на Boot.dev →",
+                            badge: "> PYTHON RPG · БЕСПЛАТНЫЙ СТАРТ",
+                            title: "Понравилось кодить ферму? Попробуйте настоящую Python RPG",
+                            desc: "Boot.dev превращает настоящий Python, алгоритмы и бэкенд в интерактивные квесты с XP и боссами прямо в браузере.",
+                            cta: "Начать квест по Python →",
                         },
                     };
                     var copy = copyByLang[shortLang] || copyByLang.en;
 
                     var card = document.createElement("section");
                     card.id = "tfwr-py-next-step";
-                    card.setAttribute("data-tfwr-card", "bootdev_py_v1");
-                    card.setAttribute("aria-label", "Recommended Python learning path");
+                    card.setAttribute("data-tfwr-card", CARD_ID);
+                    card.setAttribute("aria-label", "Recommended interactive Python RPG");
 
                     var copyWrap = document.createElement("div");
                     copyWrap.className = "tfwr-py-copy";
@@ -166,7 +167,7 @@ const { description } = Astro.props;
                     cta.addEventListener("click", function () {
                         if (cardClicked) return;
                         cardClicked = true;
-                        sendEv("adblock_card_click", "bootdev_py_v1:" + location.pathname);
+                        sendEv("adblock_card_click", CARD_ID + ":" + location.pathname);
                     });
 
                     card.appendChild(copyWrap);
@@ -184,9 +185,44 @@ const { description } = Astro.props;
                             cs.display !== "none" &&
                             cs.visibility !== "hidden"
                         ) {
-                            sendEv("adblock_card_impression", "bootdev_py_v1:" + location.pathname);
+                            sendEv(
+                                "adblock_card_impression",
+                                CARD_ID + ":" + (trigger || "4s") + ":" + location.pathname
+                            );
                         }
                     });
+
+                    if ("IntersectionObserver" in window) {
+                        var viewableSent = false;
+                        var io = new IntersectionObserver(
+                            function (entries) {
+                                for (var i = 0; i < entries.length; i++) {
+                                    if (entries[i].isIntersecting) {
+                                        if (!viewableSent) {
+                                            viewableSent = true;
+                                            sendEv("adblock_card_viewable", CARD_ID + ":" + location.pathname);
+                                        }
+                                        io.disconnect();
+                                        break;
+                                    }
+                                }
+                            },
+                            { threshold: 0.5 }
+                        );
+                        io.observe(card);
+                    }
+                }
+
+                function tryFastMount() {
+                    if (dev !== "desktop") return;
+                    var adBox = document.getElementById("container-b1cc5426fa303af1c313c4d3ee76938f");
+                    if (!adBox || adBox.children.length > 0) return;
+                    mountPyCard(adBox, "err");
+                }
+                if (window.__tfwrNativeScriptBlocked) {
+                    tryFastMount();
+                } else {
+                    document.addEventListener("tfwr:ad-script-blocked", tryFastMount, { once: true });
                 }
 
                 sendEv("page_view", location.pathname);
@@ -195,9 +231,15 @@ const { description } = Astro.props;
                     if (!adBox) return;
                     var h = Math.round(adBox.offsetHeight || 0);
                     var ok = adBox.children.length > 0 && h > 10;
-                    sendEv(ok ? "ad_rendered" : "ad_blocked", (ok ? "ok:" : "empty:") + h + ":" + location.pathname);
+                    sendEv(
+                        ok ? "ad_rendered" : "ad_blocked",
+                        (ok ? "ok:" : window.__tfwrNativeScriptBlocked ? "err:" : "empty:") +
+                            h +
+                            ":" +
+                            location.pathname
+                    );
                     if (!ok && dev === "desktop") {
-                        mountPyCard(adBox);
+                        mountPyCard(adBox, "4s");
                     }
                 }, 4000);
             })();

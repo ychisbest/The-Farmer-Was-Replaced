@@ -37,6 +37,12 @@
 		s.async = true;
 		s.setAttribute("data-cfasync", "false");
 		s.src = SCRIPT_SRC;
+		s.onerror = function () {
+			window.__tfwrNativeScriptBlocked = true;
+			try {
+				document.dispatchEvent(new CustomEvent("tfwr:ad-script-blocked"));
+			} catch (_) {}
+		};
 		root.insertBefore(s, box);
 	})();
 </script>
