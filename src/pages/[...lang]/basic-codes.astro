@@ -6,7 +6,6 @@ import CodeBlock from "@/components/CodeBlock.astro";
 import CodeAnalysis from "@/components/CodeAnalysis.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { images } from "@/lib/images";
-import AdNative from "@/components/AdNative.astro";
 import RelatedGuides from "@/components/RelatedGuides.astro";
 
 const t = useTranslations(Astro.currentLocale as Lang);
@@ -90,7 +89,6 @@ ru: "страница кода моркови" })}
             </div>
         </section>
 
-        <AdNative />
 
         <!-- Example 1: Basic Auto Harvest -->
         <section class="mb-12">

@@ -4,7 +4,6 @@ import { useTranslations, type Lang } from "@/i18n";
 import Layout from "@/layouts/BaseLayout.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import AdNative from "@/components/AdNative.astro";
 import RelatedGuides from "@/components/RelatedGuides.astro";
 
 const t = useTranslations(Astro.currentLocale as Lang);
@@ -75,7 +74,6 @@ ru: "основные коды" })}
             </p>
         </section>
 
-        <AdNative />
 
         <section class="py-8 prose dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
             <h2 class="text-2xl font-bold text-green-700 dark:text-green-400">

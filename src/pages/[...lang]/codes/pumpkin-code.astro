@@ -4,7 +4,6 @@ import { useTranslations, type Lang } from "@/i18n";
 import Layout from "@/layouts/BaseLayout.astro";
 import CodeBlock from "@/components/CodeBlock.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import AdNative from "@/components/AdNative.astro";
 import RelatedGuides from "@/components/RelatedGuides.astro";
 
 const t = useTranslations(Astro.currentLocale as Lang);
@@ -191,7 +190,6 @@ while True:
 	go_to(0, 0)
 	harvest()`}
 			/>
-			<AdNative />
 		</section>
 
 

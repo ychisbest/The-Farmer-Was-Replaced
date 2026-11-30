@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE } from "../consts";
+import { FAN_GUIDE_NAME } from "../consts";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { useTranslations, type Lang } from "@/i18n";
 import { DEFAULT_LOCALE_SETTING, LOCALES_SETTING } from "@/locales";
@@ -16,12 +16,7 @@ const path = Astro.url.pathname.replace(/^\/[a-z]{2}(?:-[A-Z]{2})?\//, "/");
       <div class="flex items-center gap-2">
 
         <a href={getRelativeLocaleUrl(locale, "/")} class="w-40 text-sm font-bold text-neutral-900 dark:text-white">
-          {t({
-            en: "The Farmer Was Replaced",
-            zh: "编程农场中文站",
-            de: "The Farmer Was Replaced",
-            ru: "The Farmer Was Replaced",
-          })}
+          {t(FAN_GUIDE_NAME)}
         </a>
         <div class="hidden lg:flex items-center gap-5 text-sm font-medium">
           <a href={getRelativeLocaleUrl(locale, "/tutorial")} class="text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white">

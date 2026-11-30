@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE } from "@/consts";
+import { FAN_GUIDE_NAME } from "@/consts";
 import { useTranslations, type Lang } from "@/i18n";
 import { DEFAULT_LOCALE_SETTING, LOCALES_SETTING } from "@/locales";
 import { getRelativeLocaleUrl } from "astro:i18n";
@@ -14,12 +14,15 @@ const path = Astro.url.pathname.replace(/^\/[a-z]{2}(?:-[A-Z]{2})?\//, "/");
     <div class="grid md:grid-cols-4 gap-8 mb-8">
       <div>
       <h3 class="font-bold text-lg mb-4 text-neutral-900 dark:text-white">
-        {t({ en: "The farmer was replaced", zh: "编程农场中文站", de: "The farmer was replaced",
-ru: "Фермер был заменен" })}
+        {t(FAN_GUIDE_NAME)}
       </h3>
       <p class="text-sm text-neutral-600 leading-relaxed dark:text-neutral-400">
-        {t({ en: "The Farmer Was Replaced game information, guides, and code sharing platform", zh: "编程农场游戏信息、指南和代码分享平台", de: "The Farmer Was Replaced Spielinformationen, Leitfäden und Code-Sharing-Plattform",
-ru: "Информация об игре The Farmer Was Replaced, руководства и платформа для обмена кодом" })}
+        {t({
+          en: "Independent fan guide. This site is not affiliated with or endorsed by the game’s developer or publishers.",
+          zh: "本站是玩家独立制作的攻略站，与游戏开发者和发行商无隶属关系，亦未获其背书。",
+          de: "Unabhängiger Fan-Guide. Diese Website ist weder mit dem Entwickler noch mit den Publishern des Spiels verbunden und wird von ihnen nicht unterstützt.",
+          ru: "Независимый фанатский гайд. Сайт не связан с разработчиком или издателями игры и не одобрен ими.",
+        })}
       </p>
       </div>
       <div>
@@ -132,7 +135,7 @@ ru: "Пар" })}
       </div>
     </div>
     <div class="pt-8 border-t border-neutral-200 text-center text-sm text-neutral-600 dark:border-neutral-700 dark:text-neutral-500">
-      <p>&copy; {today.getFullYear()} {t(SITE_TITLE)} {t({ en: "Game Information Site. All rights reserved.", de: "Spiel-Informationsseite. Alle Rechte vorbehalten.",
+      <p>&copy; {today.getFullYear()} {t(FAN_GUIDE_NAME)} {t({ en: "Game Information Site. All rights reserved.", de: "Spiel-Informationsseite. Alle Rechte vorbehalten.",
 ru: "Сайт информации об игре. Все права защищены." })}</p>
     </div>
   </div>

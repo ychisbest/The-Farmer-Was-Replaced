@@ -67,23 +67,6 @@ const { image, alt = "", code = "" ,height="max-h-[350px]"} = Astro.props;
         if (window.__farmerCodeBlockCopyInit) return;
         window.__farmerCodeBlockCopyInit = true;
 
-        var SMARTLINK_URL =
-            "https://araplhn.org/4/059d7cf20460091d424dc8d91e99c370";
-        var SMARTLINK_COOLDOWN_MS = 10 * 60 * 1000;
-        var STORAGE_KEY = "__farmer_smartlink_last_at";
-
-        function triggerSmartlink() {
-            try {
-                var now = Date.now();
-                var last = Number(localStorage.getItem(STORAGE_KEY) || "0");
-                if (now - last < SMARTLINK_COOLDOWN_MS) return;
-                localStorage.setItem(STORAGE_KEY, String(now));
-            } catch (_) {
-                // ignore storage errors in private mode
-            }
-            window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
-        }
-
         function copyText(text) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 return navigator.clipboard.writeText(text);
@@ -114,8 +97,6 @@ const { image, alt = "", code = "" ,height="max-h-[350px]"} = Astro.props;
             var codeText = btn.getAttribute("data-code") || "";
             var labelText = btn.getAttribute("data-label") || btn.textContent;
             var successText = btn.getAttribute("data-success") || "Copied!";
-
-            triggerSmartlink();
 
             copyText(codeText).then(function () {
                 btn.textContent = successText;

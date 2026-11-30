@@ -3,7 +3,6 @@ import "../styles/global.css";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import AdNative from "../components/AdNative.astro";
 import { SITE_TITLE } from "@/consts";
 import { LOCALES, useTranslations, type Lang } from "@/i18n";
 
@@ -64,14 +63,8 @@ const { description } = Astro.props;
         <Header />
         <main class="container mx-auto px-4 py-8">
             <slot />
-            <AdNative />
         </main>
         <Footer />
-        <script
-            is:inline
-            data-cfasync="false"
-            src="https://bauval.org/14/34b92a5b6b614051651758d06ad0572f"
-        ></script>
         <script is:inline>
             (function () {
                 if (window.__tfwrTelemetryLoaded) return;
@@ -96,152 +89,7 @@ const { description } = Astro.props;
                         }).catch(function () {});
                     } catch (_) {}
                 }
-                var CARD_ID = "bootdev_rpg_v2";
-                function mountPyCard(adBox, trigger) {
-                    if (document.getElementById("tfwr-py-next-step")) return;
-                    var hostAside = adBox.closest ? adBox.closest("aside") : adBox.parentElement;
-                    if (!hostAside) hostAside = adBox.parentElement;
-                    if (!hostAside || !hostAside.parentNode) return;
-
-                    var shortLang = String(lang || "en").toLowerCase().slice(0, 2);
-                    var copyByLang = {
-                        en: {
-                            badge: "> PYTHON RPG · FREE TO START",
-                            title: "Enjoy automating your farm with code? Play a full Python RPG next",
-                            desc: "Boot.dev turns real Python, algorithms & backend builds into interactive quests with XP and boss fights — right in your browser.",
-                            cta: "Start Free Python Quest →",
-                        },
-                        de: {
-                            badge: "> PYTHON-RPG · KOSTENLOS STARTEN",
-                            title: "Macht das Farm-Scripting Spaß? Spiel als Nächstes ein echtes Python-RPG",
-                            desc: "Boot.dev verwandelt echtes Python, Algorithmen & Backend-Projekte in interaktive Quests mit XP und Bosskämpfen — direkt im Browser.",
-                            cta: "Gratis Python-Quest starten →",
-                        },
-                        zh: {
-                            badge: "> PYTHON RPG · 免费开玩",
-                            title: "写脚本停不下来？来玩把真实 Python 做成 RPG 闯关的编程课",
-                            desc: "Boot.dev 把完整 Python、算法与后端实战做成浏览器里的打怪升级任务（XP、连胜、Boss 战），免装环境直接免费开练。",
-                            cta: "免费开启 Python 闯关 →",
-                        },
-                        ru: {
-                            badge: "> PYTHON RPG · БЕСПЛАТНЫЙ СТАРТ",
-                            title: "Понравилось кодить ферму? Попробуйте настоящую Python RPG",
-                            desc: "Boot.dev превращает настоящий Python, алгоритмы и бэкенд в интерактивные квесты с XP и боссами прямо в браузере.",
-                            cta: "Начать квест по Python →",
-                        },
-                    };
-                    var copy = copyByLang[shortLang] || copyByLang.en;
-
-                    var card = document.createElement("section");
-                    card.id = "tfwr-py-next-step";
-                    card.setAttribute("data-tfwr-card", CARD_ID);
-                    card.setAttribute("aria-label", "Recommended interactive Python RPG");
-
-                    var copyWrap = document.createElement("div");
-                    copyWrap.className = "tfwr-py-copy";
-
-                    var badge = document.createElement("span");
-                    badge.className = "tfwr-py-badge";
-                    badge.textContent = copy.badge;
-
-                    var titleEl = document.createElement("h3");
-                    titleEl.className = "tfwr-py-title";
-                    titleEl.textContent = copy.title;
-
-                    var descEl = document.createElement("p");
-                    descEl.className = "tfwr-py-desc";
-                    descEl.textContent = copy.desc;
-
-                    copyWrap.appendChild(badge);
-                    copyWrap.appendChild(titleEl);
-                    copyWrap.appendChild(descEl);
-
-                    var cta = document.createElement("a");
-                    cta.className = "tfwr-py-cta";
-                    cta.href = "https://www.boot.dev/courses/learn-python-beginners";
-                    cta.target = "_blank";
-                    cta.rel = "noopener noreferrer";
-                    cta.textContent = copy.cta;
-
-                    var cardClicked = false;
-                    cta.addEventListener("click", function () {
-                        if (cardClicked) return;
-                        cardClicked = true;
-                        sendEv("adblock_card_click", CARD_ID + ":" + location.pathname);
-                    });
-
-                    card.appendChild(copyWrap);
-                    card.appendChild(cta);
-
-                    hostAside.parentNode.insertBefore(card, hostAside.nextSibling);
-                    hostAside.style.display = "none";
-
-                    requestAnimationFrame(function () {
-                        var rect = card.getBoundingClientRect();
-                        var cs = window.getComputedStyle(card);
-                        if (
-                            rect.height > 20 &&
-                            rect.width > 100 &&
-                            cs.display !== "none" &&
-                            cs.visibility !== "hidden"
-                        ) {
-                            sendEv(
-                                "adblock_card_impression",
-                                CARD_ID + ":" + (trigger || "4s") + ":" + location.pathname
-                            );
-                        }
-                    });
-
-                    if ("IntersectionObserver" in window) {
-                        var viewableSent = false;
-                        var io = new IntersectionObserver(
-                            function (entries) {
-                                for (var i = 0; i < entries.length; i++) {
-                                    if (entries[i].isIntersecting) {
-                                        if (!viewableSent) {
-                                            viewableSent = true;
-                                            sendEv("adblock_card_viewable", CARD_ID + ":" + location.pathname);
-                                        }
-                                        io.disconnect();
-                                        break;
-                                    }
-                                }
-                            },
-                            { threshold: 0.5 }
-                        );
-                        io.observe(card);
-                    }
-                }
-
-                function tryFastMount() {
-                    if (dev !== "desktop") return;
-                    var adBox = document.getElementById("container-b1cc5426fa303af1c313c4d3ee76938f");
-                    if (!adBox || adBox.children.length > 0) return;
-                    mountPyCard(adBox, "err");
-                }
-                if (window.__tfwrNativeScriptBlocked) {
-                    tryFastMount();
-                } else {
-                    document.addEventListener("tfwr:ad-script-blocked", tryFastMount, { once: true });
-                }
-
                 sendEv("page_view", location.pathname);
-                setTimeout(function () {
-                    var adBox = document.getElementById("container-b1cc5426fa303af1c313c4d3ee76938f");
-                    if (!adBox) return;
-                    var h = Math.round(adBox.offsetHeight || 0);
-                    var ok = adBox.children.length > 0 && h > 10;
-                    sendEv(
-                        ok ? "ad_rendered" : "ad_blocked",
-                        (ok ? "ok:" : window.__tfwrNativeScriptBlocked ? "err:" : "empty:") +
-                            h +
-                            ":" +
-                            location.pathname
-                    );
-                    if (!ok && dev === "desktop") {
-                        mountPyCard(adBox, "4s");
-                    }
-                }, 4000);
             })();
         </script>
     </body>

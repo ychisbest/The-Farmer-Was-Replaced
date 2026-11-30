@@ -3,7 +3,6 @@ import { DEFAULT_LOCALE_SETTING, LOCALES_SETTING } from "@/locales";
 import { useTranslations, type Lang } from "@/i18n";
 import Layout from "@/layouts/BaseLayout.astro";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import AdNative from "@/components/AdNative.astro";
 import RelatedGuides from "@/components/RelatedGuides.astro";
 
 const t = useTranslations(Astro.currentLocale as Lang);
@@ -132,7 +131,6 @@ const repos = [
 			</p>
 		</section>
 
-		<AdNative />
 
 		<ul class="py-10 space-y-6">
 			{
