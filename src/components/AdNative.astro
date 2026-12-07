@@ -1,0 +1,48 @@
+---
+// Adsterra Native Banner for thefarmerwasreplaced.com (domain 5988510, placement 30784034).
+// Uses Anti-Adblock endpoint, neutral markup against cosmetic filters, and strict single-slot
+// mounting so #container-b1cc5426fa303af1c313c4d3ee76938f mounts only once per page.
+---
+
+<div
+	class="rec-strip my-8 w-full max-w-4xl mx-auto overflow-clip relative z-[1]"
+	data-rec-slot
+>
+	<div class="rec-strip-inner w-full"></div>
+</div>
+<script is:inline data-cfasync="false">
+	(function () {
+		var CONTAINER_ID = "container-b1cc5426fa303af1c313c4d3ee76938f";
+		var SCRIPT_SRC =
+			"https://bauval.org/21/b1cc5426fa303af1c313c4d3ee76938f";
+		var root =
+			document.currentScript &&
+			document.currentScript.previousElementSibling;
+		if (!root || !root.hasAttribute("data-rec-slot")) return;
+
+		if (window.__farmerRecMounted || document.getElementById(CONTAINER_ID)) {
+			root.hidden = true;
+			root.style.display = "none";
+			return;
+		}
+
+		var slot = root.querySelector(".rec-strip-inner");
+		if (!slot) return;
+
+		window.__farmerRecMounted = true;
+		var box = document.createElement("div");
+		box.id = CONTAINER_ID;
+		slot.appendChild(box);
+
+		var s = document.createElement("script");
+		s.async = true;
+		s.fetchPriority = "high";
+		s.setAttribute("fetchpriority", "high");
+		s.setAttribute("data-cfasync", "false");
+		s.src = SCRIPT_SRC;
+		s.onerror = function () {
+			window.__tfwrNativeNetErr = true;
+		};
+		slot.insertBefore(s, box);
+	})();
+</script>

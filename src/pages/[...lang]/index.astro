@@ -8,6 +8,7 @@ import { Image } from "astro:assets";
 import logo from "@/assets/geminiHero.png";
 
 import CollapsibleText from "@/components/CollapsibleText.astro";
+import AdNative from "@/components/AdNative.astro";
 // --- Data Fetching Logic ---
 const t = useTranslations(Astro.currentLocale as Lang);
 const locale = Astro.currentLocale || DEFAULT_LOCALE_SETTING;
@@ -129,6 +130,7 @@ const description = {
         </div>
     </section>
 
+<AdNative />
 
 <section class="px-4 pt-10">
     <div class="max-w-6xl mx-auto rounded-2xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">

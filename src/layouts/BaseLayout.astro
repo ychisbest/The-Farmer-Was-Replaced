@@ -3,13 +3,13 @@ import "../styles/global.css";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import AdNative from "../components/AdNative.astro";
 import { SITE_TITLE } from "@/consts";
 import { LOCALES, useTranslations, type Lang } from "@/i18n";
 
 const t = useTranslations(Astro.currentLocale as Lang);
 
-const { title } = Astro.props;
-const { description } = Astro.props;
+const { title, description, showAd = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -63,6 +63,7 @@ const { description } = Astro.props;
         <Header />
         <main class="container mx-auto px-4 py-8">
             <slot />
+            {showAd && <AdNative />}
         </main>
         <Footer />
         <script is:inline>
@@ -90,6 +91,49 @@ const { description } = Astro.props;
                     } catch (_) {}
                 }
                 sendEv("page_view", location.pathname);
+                setTimeout(function () {
+                    var adBox = document.getElementById("container-b1cc5426fa303af1c313c4d3ee76938f");
+                    if (!adBox) return;
+                    var h = Math.round(adBox.offsetHeight || 0);
+                    var hasKids = adBox.children.length > 0;
+                    var ok = hasKids && h > 10;
+                    if (ok) {
+                        sendEv("ad_rendered", "ok:" + h + ":" + location.pathname);
+                        var sentV = false;
+                        var markViewable = function () {
+                            if (sentV) return;
+                            sentV = true;
+                            sendEv("ad_viewable", "v:" + h + ":" + location.pathname);
+                        };
+                        if (typeof IntersectionObserver !== "undefined") {
+                            var obs = new IntersectionObserver(
+                                function (entries) {
+                                    for (var i = 0; i < entries.length; i++) {
+                                        if (entries[i].isIntersecting) {
+                                            markViewable();
+                                            obs.disconnect();
+                                            break;
+                                        }
+                                    }
+                                },
+                                { threshold: 0.5 }
+                            );
+                            obs.observe(adBox);
+                        } else {
+                            var rect = adBox.getBoundingClientRect();
+                            if (rect.bottom > 0 && rect.top < (window.innerHeight || 0)) {
+                                markViewable();
+                            }
+                        }
+                    } else {
+                        var reason = hasKids
+                            ? "hidden"
+                            : window.__tfwrNativeNetErr
+                              ? "neterr"
+                              : "nofill";
+                        sendEv("ad_blocked", reason + ":" + h + ":" + location.pathname);
+                    }
+                }, 4000);
             })();
         </script>
     </body>
