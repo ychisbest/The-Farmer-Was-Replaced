@@ -1,7 +1,8 @@
 ---
-title: "The Miner Was Replaced: DLC Release, Price, Content and How to Start"
-description: "The Miner Was Replaced is the first DLC for The Farmer Was Replaced, out November 2, 2026. Price and launch discount, base-game requirement, 8 new resources, mushroom sorting, Minesweeper and ruins puzzles, mobile and how to start."
+title: "The Miner Was Replaced DLC Guide (2026): Price, 8 Resources, Puzzles & Code Tips"
+description: "The Miner Was Replaced DLC is out now on Steam and bundled free on Android & iOS. Complete breakdown of 8 underground resources, mushroom sorting, Minesweeper & ruins puzzles, worth-it verdict, and 1.0+ prep tips."
 date: 2026-11-05
+updatedDate: 2026-12-16
 ---
 
 **The Miner Was Replaced** is the first DLC for [The Farmer Was Replaced](/). It came out on **November 2, 2026** and takes the drone underground: you program it to dig, explore and mine. This page covers what is confirmed — release, price, requirements, content — and how to prepare your code.
@@ -14,7 +15,7 @@ date: 2026-11-05
 | Type | DLC (needs the base game on Steam) |
 | Developer / publisher | Timon Herzog / Metaroot |
 | Platforms | Windows and macOS (Steam); included in the Android and iOS version |
-| Launch offer | 30% off until November 17, 2026 |
+| Pricing | Check Steam for current regional pricing and the Complete Bundle; bundled at no extra cost in the Android/iOS app |
 | Bundles | Complete Bundle (game + DLC); Supporter Bundle (game + DLC + soundtrack) |
 | Achievements | 52 |
 | Languages | 11, including English, German, French, Italian, Spanish and Simplified Chinese |
@@ -39,9 +40,15 @@ Yes, on Steam. The DLC requires the base game. If you don't own either, the **Co
 
 The mining content sits in its own part of the unlock tree, so you reach it through upgrades. If you want a clean first run of the farm, you can simply not buy the mining upgrade in game, or disable the DLC in Steam: **Library → right-click the game → Properties → DLC** and uncheck it.
 
+## Is The Miner Was Replaced DLC worth it?
+
+- **Worth buying if you have finished or enjoy the base farm:** Once you have automated pumpkins, cacti, and mazes, the DLC adds fresh algorithmic puzzles — tile-safe Minesweeper deduction, careful ruins excavation, and colored mushroom sorting — instead of just inflating farm numbers.
+- **Easy for newcomers to defer:** Because mining lives on its own branch of the unlock tree, buying the Complete Bundle never disrupts your early Hay, Wood, or Carrot progression.
+- **Check platform before buying twice:** On Steam you must own the base game first; on **Android and iOS**, the Miner DLC content is already included inside the mobile app.
+
 ## How to get ready for the mining puzzles
 
-The API names are in the in-game documentation (press the info button). The programming ideas you need are the same ones the farm teaches:
+The exact underground API names live in the updated in-game documentation (press the info button after unlocking mining). The programming patterns you need build directly on the base farm:
 
 1. **Scans need a stopping rule.** Mining a grid is a loop over tiles. Decide when the loop ends (all tiles visited, inventory full) before you start it.
 2. **Track your position and visited tiles.** Keep a list or set of visited coordinates instead of re-scanning the whole map — the same trick as our [pumpkin code](/codes/pumpkin-code/).
@@ -49,7 +56,7 @@ The API names are in the in-game documentation (press the info button). The prog
 4. **Minesweeper logic:** only dig a tile when you can prove it is safe from the numbers around it; if you can't, collect more information first.
 5. **Ruins:** move carefully and check before digging; one wrong action damages the ruin.
 
-If you already run several drones, read [multiple drones](/blog/multiple-drones/) — parallel drones help with large underground areas too.
+If you already run several drones, read [multiple drones](/blog/multiple-drones/) — parallel drones help with large underground areas too, and if you are finishing base-game upgrades first, see our [best gold farm guide](/blog/best-gold-farm-code/).
 
 ## FAQ
 
@@ -57,7 +64,7 @@ If you already run several drones, read [multiple drones](/blog/multiple-drones/
 November 2, 2026, on Steam (Windows and macOS) and inside the new mobile version.
 
 **How much does The Miner Was Replaced cost?**
-It has a 30% launch discount until November 17, 2026. Prices depend on your Steam region; check the Steam page.
+Released November 2, 2026 — check the Steam store page for your current regional price and Complete Bundle discount. On Android and iOS, the DLC content is bundled in the app at no extra charge.
 
 **Is The Miner Was Replaced a separate game?**
 No. It is a DLC for The Farmer Was Replaced and needs the base game on Steam.

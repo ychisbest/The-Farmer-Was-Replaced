@@ -193,7 +193,7 @@ while True:
 
 Once your core Hay/Wood/Carrot/Power/Pumpkin loop runs smoothly, plug your unlocked endgame generators into `pick_next_job()`:
 
-1. **Add Maze Gold (`Items.Gold`)**: Trigger our [multi-drone maze runner](/codes/maze-code/) whenever `num_items(Items.Weird_Substance) > 200` and `num_items(Items.Gold)` falls behind your unlock target.
+1. **Add Maze Gold (`Items.Gold`)**: Trigger our [multi-drone best gold farm runner](/blog/best-gold-farm-code/) (or start with the [basic maze solver](/codes/maze-code/)) whenever `num_items(Items.Weird_Substance) > 200` and `num_items(Items.Gold)` falls behind your unlock target.
 2. **Add Cactus (`Items.Cactus`)**: Plug the two-pass row/column `swap()` sort from our [cactus sorting guide](/codes/cactus-code/) into a `cactus` branch — remember Cactus unlocks and fuels Dinosaur apple farming.
 3. **Add Dinosaur Bones (`Items.Bone`)**: Equip `Hats.Dinosaur_Hat`, run a Hamiltonian tail-safe sweep, then `change_hat(Hats.Straw_Hat)` to cash out `n²` bones cleanly ([full Dinosaur guide](/codes/dinosaur-code/)).
 4. **Add Multiple Drones Everywhere**: If you already unlocked Megafarm upgrades, check [Multiple Drones Code](/blog/multiple-drones/) so Pumpkin patching and Sunflower scanning split columns per drone using independent per-drone bad-tile lists.

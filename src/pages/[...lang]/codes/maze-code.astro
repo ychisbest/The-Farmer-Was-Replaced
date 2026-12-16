@@ -172,6 +172,18 @@ ru: "Разветвленные дроны на стыках (появляютс
 				<li>{t({ en: "Leaderboard Maze target ≈ 301 treasures × fully upgraded 32×32 gold — reuse 300 times **or** spawn fresh; community cheese prefers many short mazes.", zh: "排行榜迷宫目标 ≈ 301 次宝箱 × 满升级 32×32 金币——可复用 300 次**或**新建；社区捷径偏向许多短迷宫。", de: "Leaderboard ≈ 301 Schätze × volles 32×32.",
 ru: "Цель лабиринта в таблице лидеров ≈ 301 сокровище × полностью улучшенное золото 32×32 — повторное использование 300 раз * * или * * свежее; сыр сообщества предпочитает много коротких лабиринтов." })}</li>
 			</ul>
+			{(locale === "en" || locale === "zh") && (
+				<p class="mt-4 text-sm text-purple-900 dark:text-purple-100">
+					<a class="font-bold underline" href={getRelativeLocaleUrl(locale, "/blog/best-gold-farm-code")}>
+						{t({
+							en: "→ Read our full multi-drone best gold farm guide (2M–6M Gold/min + BFS code)",
+							zh: "→ 查看完整多无人机最强刷金攻略（200万–600万金/分 + 并行 BFS 代码）",
+							de: "→ Best gold farm guide",
+							ru: "→ Best gold farm guide",
+						})}
+					</a>
+				</p>
+			)}
 		</section>
 
 		<RelatedGuides current="/codes/maze-code" />

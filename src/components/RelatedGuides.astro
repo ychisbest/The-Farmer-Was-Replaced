@@ -67,6 +67,12 @@ ru: "Несколько дронов" }),
 		href: "/blog/full-automation-code",
 		label: t({ en: "Full automation code", zh: "全自动总控代码", de: "Vollautomatischer Code",
 ru: "Полная автоматизация" }),
+		locales: ["en", "zh"],
+	},
+	{
+		href: "/blog/best-gold-farm-code",
+		label: t({ en: "Best gold farm", zh: "最强刷金攻略", de: "Best gold farm", ru: "Best gold farm" }),
+		locales: ["en", "zh"],
 	},
 	{
 		href: "/blog/mobile-android-online",
@@ -98,7 +104,11 @@ ru: "Код лабиринта" }),
 		label: t({ en: "Dinosaur hat", zh: "恐龙帽", de: "Dinosaurier-Hut",
 ru: "Шляпа динозавра" }),
 	},
-].filter((item) => item.href !== current && (!("enOnly" in item) || locale === DEFAULT_LOCALE_SETTING));
+].filter((item) =>
+	item.href !== current &&
+	(!("enOnly" in item) || locale === DEFAULT_LOCALE_SETTING) &&
+	(!("locales" in item) || !item.locales || item.locales.includes(locale))
+);
 ---
 
 <nav class="py-8 border-t border-neutral-200 dark:border-neutral-700">

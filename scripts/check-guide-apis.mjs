@@ -3,8 +3,8 @@
  * Fail if guide pages still ship removed/renamed 1.0 APIs inside copy-paste code.
  * Scans CodeBlock `code={` ... `}` regions.
  */
-import { readFileSync, readdirSync, existsSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -84,6 +84,34 @@ for (const rel of [
   }
 }
 
+// Blog markdown posts (`src/content/blog/**/*.md`)
+function collectMarkdownFiles(dir) {
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) {
+      out.push(...collectMarkdownFiles(full));
+    } else if (entry.endsWith(".md") || entry.endsWith(".mdx")) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+const blogDir = join(root, "src/content/blog");
+const blogFiles = collectMarkdownFiles(blogDir);
+for (const filePath of blogFiles) {
+  const src = readFileSync(filePath, "utf8");
+  const codes = extractCodeBlocks(src);
+  const rel = relative(root, filePath);
+  for (const [i, code] of codes.entries()) {
+    for (const ban of banned) {
+      if (ban.re.test(code)) failures.push(`${rel} code#${i}: ${ban.msg}`);
+    }
+  }
+}
+
 if (failures.length) {
   console.error("FAIL");
   for (const f of failures) console.error(" -", f);
@@ -91,3 +119,4 @@ if (failures.length) {
 }
 console.log("PASS guide API lint");
 console.log("checked code pages:", files.join(", "));
+console.log("checked blog posts:", blogFiles.length);

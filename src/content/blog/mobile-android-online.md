@@ -1,8 +1,8 @@
 ---
-title: "The Farmer Was Replaced Mobile: Official Android, iOS & APK Guide (2026)"
-description: "Official Android (Google Play) & iOS links for The Farmer Was Replaced (no safe third-party APK). Plus hidden touch-keyboard tricks, Miner DLC guide, and copy-paste mobile scripts."
+title: "The Farmer Was Replaced Android, iOS & APK Guide (Official Mobile 2026)"
+description: "Download The Farmer Was Replaced officially on Android (Google Play) & iOS (App Store) — why third-party APKs are unsafe, free trial info, Miner DLC included, touch keyboard tricks & copy-paste scripts."
 date: 2026-10-16
-updatedDate: 2026-11-17
+updatedDate: 2026-12-16
 ---
 
 **Update, November 2, 2026:** The Farmer Was Replaced is now officially on **Android and iOS**. The mobile port is by Ateo, published by Metaroot, and it includes the first DLC, [The Miner Was Replaced](/blog/the-miner-was-replaced/). This page used to say "no mobile version" — that is no longer true.
@@ -58,7 +58,7 @@ Good to know before you buy:
 
 ## Is there a safe "The Farmer Was Replaced APK" download?
 
-Do **not** download third-party `.apk` files from mirror sites. The only legitimate Android build is on **Google Play** (`com.TheFarmerWasReplaced.TheFarmerWasReplaced`), linked directly from [farmer.ateo.ch](https://farmer.ateo.ch/). Check the store listing for regional pricing or trial availability rather than risking modified APKs.
+There is **no** safe third-party `.apk` mirror — install the official Android release only from **Google Play** (package ID `com.TheFarmerWasReplaced.TheFarmerWasReplaced`), linked directly from [farmer.ateo.ch](https://farmer.ateo.ch/), where you can also check regional pricing and the official free trial availability on your device. Avoid sideloaded or "mod APK" sites.
 
 ## The Farmer Was Replaced on Mac
 

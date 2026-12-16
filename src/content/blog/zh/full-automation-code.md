@@ -188,7 +188,7 @@ while True:
 
 - **误用已删除的旧 API**：`trade()`、`Items.Carrot_Seed`、`Items.Water_Tank`、`Items.Bones`（现为 `Items.Bone`）以及 `Grounds.Turf`（现为 `Grounds.Grassland`）在 1.0 均已移除，贴旧网文代码会直接报错。
 - **生成无人机忘记移动或错加括号**：必须写 `spawn_drone(worker_fn)` 而非 `spawn_drone(worker_fn())`，且每次生成后向东走一格，否则所有子机堆在同一格空转。
-- **把迷宫/仙人掌/恐龙加进总控**：直接把 [迷宫代码](/zh/codes/maze-code/)、[仙人掌代码](/zh/codes/cactus-code/) 与 [恐龙代码](/zh/codes/dinosaur-code/) 做成独立函数，按需挂进 `pick_next_job()` 即可。更多多机同步细节见 [多无人机代码指南](/zh/blog/multiple-drones/)。
+- **把迷宫/刷金/仙人掌/恐龙加进总控**：直接把 [多无人机最强刷金攻略](/zh/blog/best-gold-farm-code/)（或基础 [迷宫代码](/zh/codes/maze-code/)）、[仙人掌代码](/zh/codes/cactus-code/) 与 [恐龙代码](/zh/codes/dinosaur-code/) 做成独立函数，按需挂进 `pick_next_job()` 即可。更多多机同步细节见 [多无人机代码指南](/zh/blog/multiple-drones/)。
 
 ## FAQ
 

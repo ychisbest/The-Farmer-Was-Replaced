@@ -1,7 +1,8 @@
 ---
-title: "The Miner Was Replaced: DLC-Release, Preis, Inhalte und Einstieg"
-description: "The Miner Was Replaced ist das erste DLC für The Farmer Was Replaced, erschienen am 2.11.2026. Preis und Rabatt, Basisspiel, 8 neue Ressourcen, Pilzsortierung, Minesweeper, Ruinen, Mobil und Einstieg."
+title: "The Miner Was Replaced DLC Guide (2026): Preis, 8 Ressourcen, Rätsel & Tipps"
+description: "The Miner Was Replaced ist jetzt auf Steam verfügbar und in Android/iOS enthalten: 8 neue Untertage-Ressourcen, Pilzsortierung, Minesweeper, Ruinen-Ausgrabung und Einstiegstipps."
 date: 2026-11-05
+updatedDate: 2026-12-16
 ---
 
 **The Miner Was Replaced** ist das erste DLC für [The Farmer Was Replaced](/de/) und erschien am **2. November 2026**. Deine Drohne geht unter Tage: graben, erkunden, abbauen — per Code.
@@ -14,7 +15,7 @@ date: 2026-11-05
 | Typ | DLC (Basisspiel auf Steam nötig) |
 | Entwickler / Publisher | Timon Herzog / Metaroot |
 | Plattformen | Windows, macOS (Steam); in Android/iOS enthalten |
-| Launch-Angebot | −30 % bis 17.11.2026 |
+| Preis | Seit 2.11.2026 verfügbar — aktuellen Preis & Komplett-Bundle auf Steam prüfen; mobil enthalten |
 | Bundles | Komplett (Spiel + DLC), Supporter (+ Soundtrack) |
 | Erfolge | 52 |
 | Sprachen | 11, inkl. Deutsch |
@@ -47,7 +48,7 @@ Das Bergbau-Upgrade liegt in einem eigenen Teil des Unlock-Baums. Alternativ in 
 
 **Wann erschien The Miner Was Replaced?** Am 2.11.2026.
 
-**Was kostet es?** −30 % bis 17.11.2026; Preis je nach Steam-Region.
+**Was kostet es?** Erschienen am 2.11.2026; der aktuelle Preis und das Komplett-Bundle hängen von deiner Steam-Region ab. In der Android-/iOS-App ist das DLC bereits enthalten.
 
 **Ist es ein eigenes Spiel?** Nein, ein DLC.
 

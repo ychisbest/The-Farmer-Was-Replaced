@@ -1,7 +1,8 @@
 ---
-title: "编程矿场 The Miner Was Replaced：DLC 发售日、价格、内容与入门"
-description: "《The Miner Was Replaced》（编程矿场）是编程农场的首个 DLC，2026-11-02 发售。价格与首发折扣、本体要求、8 种新资源、蘑菇分拣、扫雷和遗迹谜题、手机版与入门建议。"
+title: "编程矿场 The Miner Was Replaced DLC 攻略（2026）：价格、8种资源与代码准备"
+description: "《The Miner Was Replaced》（编程矿场）DLC 已在 Steam 发售并内含于安卓/iOS 版：8 种地下新资源、蘑菇分拣、扫雷与遗迹解谜、值不值得买及 1.0+ 算法准备建议。"
 date: 2026-11-05
+updatedDate: 2026-12-16
 ---
 
 **《The Miner Was Replaced》**（Steam 中文名“编程矿场”）是[编程农场](/zh/)的首个 DLC，**2026-11-02** 发售。无人机进入地下：你写程序让它挖掘、探索和采矿。
@@ -14,7 +15,7 @@ date: 2026-11-05
 | 类型 | DLC（Steam 上需要本体） |
 | 开发 / 发行 | Timon Herzog / Metaroot |
 | 平台 | Windows、macOS（Steam）；安卓、iOS 版已内含 |
-| 首发优惠 | 7 折，截至 2026-11-17 |
+| 定价说明 | 2026-11-02 已发售，以 Steam 当地货币区价格与完整捆绑包为准；手机版已免费内含 |
 | 捆绑包 | 完整捆绑包（本体 + DLC）；支持者捆绑包（本体 + DLC + 原声） |
 | 成就 | 52 个 |
 | 语言 | 11 种，含简体中文 |
@@ -48,7 +49,7 @@ Steam 上需要。都没买的话，**完整捆绑包**最划算。**安卓和 i
 
 **什么时候发售？** 2026-11-02。
 
-**多少钱？** 首发 7 折到 11 月 17 日，具体价格以 Steam 你所在区为准。
+**多少钱？** 2026-11-02 已正式发售，具体定价与完整捆绑包优惠以 Steam 你所在区为准；安卓与 iOS 版无需单独再买 DLC。
 
 **是独立游戏吗？** 不是，是编程农场的 DLC。
 
@@ -58,4 +59,5 @@ Steam 上需要。都没买的话，**完整捆绑包**最划算。**安卓和 i
 
 - [Steam：The Miner Was Replaced](https://store.steampowered.com/app/4521700/The_Miner_Was_Replaced/)
 - [手机版官网 farmer.ateo.ch](https://farmer.ateo.ch/)
+- [1.0+ 多无人机最强刷金攻略](/zh/blog/best-gold-farm-code/)
 - [完整教程](/zh/tutorial/)
