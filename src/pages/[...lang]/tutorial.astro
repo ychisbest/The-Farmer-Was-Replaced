@@ -25,17 +25,17 @@ export const getStaticPaths = async () => {
 };
 
 const title = {
-    en: "The Farmer Was Replaced Guide & Walkthrough — First Script to Full Farm",
-    zh: "编程农场攻略与流程 — 从第一段脚本到全图农场",
-    de: "The Farmer Was Replaced Guide & Walkthrough — Vom ersten Skript zur Farm",
-    ru: "The Farmer Was Replaced гайд и walkthrough — от первого скрипта до полной фермы",
+    en: "The Farmer Was Replaced 1.0 Guide, Docs & Starter Walkthrough",
+    zh: "编程农场 1.0 攻略与文档 — 从第一段脚本到全图农场",
+    de: "The Farmer Was Replaced 1.0 Guide & Walkthrough — Vom ersten Skript zur Farm",
+    ru: "The Farmer Was Replaced 1.0 гайд и walkthrough — от первого скрипта до полной фермы",
 };
 
 const description = {
-    en: "The Farmer Was Replaced guide and walkthrough: paste your first harvest script, learn loops and if, then unlock crop codes for pumpkin, tree, maze and more.",
-    zh: "The Farmer Was Replaced 攻略：先粘贴收割脚本，再学循环与 if，然后解锁南瓜、树木、迷宫等作物代码。",
-    de: "Guide und Walkthrough: Erstes Ernte-Skript einfügen, Schleifen und if lernen, dann Kürbis-, Baum- und Labyrinth-Codes.",
-    ru: "Гайд и walkthrough по The Farmer Was Replaced: первый скрипт сбора, циклы и if, затем коды тыквы, деревьев, лабиринта и других культур.",
+    en: "The Farmer Was Replaced 1.0 guide & API docs: starter harvest script, loops, functions, global variables, 1.0 breaking changes, and copy-paste crop codes.",
+    zh: "The Farmer Was Replaced 1.0 攻略与文档：先粘贴收割脚本，再学循环、函数与全局变量 (global)，避开 1.0 改动坑，解锁全作物代码。",
+    de: "1.0 Guide und Docs: Erstes Ernte-Skript einfügen, Schleifen, Funktionen und globale Variablen lernen, plus Kürbis-, Baum- und Labyrinth-Codes.",
+    ru: "Гайд и документация 1.0 по The Farmer Was Replaced: первый скрипт, циклы, функции, глобальные переменные (global) и готовые коды культур.",
 };
 ---
 
@@ -106,7 +106,7 @@ ru: "1.0 API gotchas (прочитайте перед копированием-�
             </h2>
             <ul class="list-disc pl-5 space-y-1 text-sky-900 dark:text-sky-100 text-sm">
                 <li>{t({ en: "`trade()` removed. No `Carrot_Seed` / `Water_Tank` — planting spends inventory; water with `use_item(Items.Water)`.", zh: "`trade()` 已移除。无 `Carrot_Seed` / `Water_Tank`——种植扣背包；浇水 `use_item(Items.Water)`。", de: "`trade()` weg. Kein Carrot_Seed/Water_Tank. `use_item(Items.Water)`.",
-ru: "`trade()` удален. No `Carrot_Seed` / `Water_Tank` — посев расходует инвентарь; вода с `use_item(Items.Water)`." })}</li>
+ru: "`trade()` удален. Нет `Carrot_Seed` / `Water_Tank` — посев расходует инвентарь; полив через `use_item(Items.Water)`." })}</li>
                 <li>{t({ en: "`Grounds.Turf` → `Grounds.Grassland`. `set_farm_size` → `set_world_size`.", zh: "`Grounds.Turf` → `Grassland`。`set_farm_size` → `set_world_size`。", de: "Turf→Grassland. set_farm_size→set_world_size.",
 ru: "`Grounds.Turf` → `Grounds.Grassland`. `set_farm_size` → `set_world_size`." })}</li>
                 <li>{t({ en: "Megafarm drones do not share globals. Prefer `quick_print()` over `print()` in loops (print costs 1s).", zh: "多无人机不共享全局。循环用 `quick_print()`，别用 `print()`（耗时 1 秒）。", de: "Keine Shared Globals. `quick_print()` statt `print()`.",
@@ -153,11 +153,11 @@ count = count + 5  # Now count is 15`}
 ru: "Правила именования" })}</h4>
                         <ul class="list-disc list-inside space-y-1 text-sm text-yellow-800/80 dark:text-yellow-200/80">
                             <li>{t({ zh: "只能包含字母、数字和下划线 (_)", en: "Can only contain letters, numbers, and underscores (_)", de: "Darf nur Buchstaben, Zahlen und Unterstriche (_) enthalten",
-ru: "{0} может содержать только буквы, цифры и подчеркивания." })}</li>
+ru: "Имя переменной может содержать только буквы, цифры и подчеркивания." })}</li>
                             <li>{t({ zh: "不能以数字开头", en: "Cannot start with a number", de: "Darf nicht mit einer Zahl beginnen",
 ru: "Название не должно начинаться с цифры." })}</li>
                             <li>{t({ zh: "区分大小写 (crop 和 Crop 是不同的变量)", en: "Case-sensitive (crop and Crop are different)", de: "Groß-/Kleinschreibung wird beachtet (crop und Crop sind unterschiedlich)",
-ru: "Чувствительность к регистру (растениеводство и растениеводство различны)" })}</li>
+ru: "Чувствительность к регистру (crop и Crop — разные переменные)." })}</li>
                         </ul>
                     </div>
                 </div>
@@ -453,6 +453,84 @@ ru: "30" } }
                     }}
                 />
             </section>
+
+            <!-- Section 6: Global Variables & Megafarm Drone Scope -->
+            <section id="global-variables" class="scroll-mt-20">
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="flex-shrink-0 w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 flex items-center justify-center text-2xl font-bold">06</span>
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">
+                        {t({ zh: "全局变量与多无人机作用域 (global)", en: "Global Variables & Megafarm Drone Scope (global)", de: "Globale Variablen & Drohnen-Scope (global)", ru: "Глобальные переменные и область видимости дронов (global)" })}
+                    </h2>
+                </div>
+
+                <div class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300">
+                    <p>
+                        {t({
+                            zh: "在单个无人机脚本里，函数可以直接读取文件顶层定义的全局变量；但如果你想在函数内部修改这个全局变量，必须先声明 `global 变量名`，否则会新建一个同名的局部变量或报错。",
+                            en: "Inside a single drone script, functions can read top-level module variables directly. However, if a function reassigns a top-level variable, you must declare `global name` first — otherwise the game creates a separate local variable or raises an error.",
+                            de: "In einem einzelnen Drohnenskript können Funktionen Modulvariablen direkt lesen. Wenn eine Funktion sie jedoch neu zuweist, musst du zuerst `global name` angeben.",
+                            ru: "Внутри скрипта одного дрона функции могут читать глобальные переменные напрямую, но для изменения переменной уровня модуля внутри функции нужно объявить `global name`.",
+                        })}
+                    </p>
+                    <p>
+                        {t({
+                            zh: "1.0+ 多无人机（Megafarm）重点避坑：`spawn_drone()` 派出的子无人机各自拥有独立的内存拷贝，它们之间不共享 `global` 变量！多无人机传值请改用参数或闭包工厂，并靠 `wait_for(drone)` 取回返回值。",
+                            en: "Critical 1.0+ Megafarm rule: drones created with `spawn_drone()` get isolated memory copies and do NOT share `global` variables with the parent or each other. Pass setup values via parameters or closure factories, and collect results with `wait_for(drone)`.",
+                            de: "Wichtige 1.0+-Megafarm-Regel: Mit `spawn_drone()` gestartete Drohnen teilen KEINE `global`-Variablen. Übergebe Werte per Parameter oder Closure und hole Ergebnisse über `wait_for(drone)`.",
+                            ru: "Важное правило Megafarm 1.0+: дроны из `spawn_drone()` не разделяют `global`-переменные между собой. Передавайте данные через аргументы или замыкания, а результат забирайте через `wait_for(drone)`.",
+                        })}
+                    </p>
+
+                    <CodeBlock
+                        code={`total_harvests = 0
+
+def harvest_and_count():
+    global total_harvests
+    if can_harvest():
+        harvest()
+        total_harvests += 1
+
+def make_column_worker(col_x):
+    def worker():
+        while get_pos_x() != col_x:
+            move(East)
+        count = 0
+        for _ in range(get_world_size()):
+            if can_harvest():
+                harvest()
+                count += 1
+            move(North)
+        return count  # Returned to parent via wait_for(), not global
+    return worker
+
+harvest_and_count()
+handle = spawn_drone(make_column_worker(1))
+if handle:
+    total_harvests += wait_for(handle)`}
+                    />
+                </div>
+
+                <InteractiveQuiz
+                    question={{
+                        zh: "在 Megafarm 多无人机里，为什么子无人机修改 `global count` 后主无人机看不到变化？",
+                        en: "In Megafarm, why doesn't the parent drone see changes a spawned drone makes to a `global` variable?",
+                        de: "Warum sieht die Hauptdrohne bei Megafarm keine Änderungen einer Sub-Drohne an einer `global`-Variable?",
+                        ru: "Почему в Megafarm главный дрон не видит изменений `global`-переменной, сделанных дочерним дроном?"
+                    }}
+                    options={[
+                        { id: "a", text: { zh: "每个 spawn_drone 子无人机都有独立内存，不共享全局变量", en: "Each spawned drone has isolated memory and does not share globals", de: "Jede Drohne hat eigenen Speicher und teilt keine Globals", ru: "У каждого дрона своя изолированная память без общих global-переменных" } },
+                        { id: "b", text: { zh: "因为没有用 print() 打印出来", en: "Because print() wasn't called", de: "Weil print() nicht aufgerufen wurde", ru: "Потому что не был вызван print()" } },
+                        { id: "c", text: { zh: "因为需要在游戏设置里开启共享内存开关", en: "Because you must enable shared memory in Options", de: "Weil man Shared Memory in den Optionen aktivieren muss", ru: "Потому что нужно включить общую память в настройках" } }
+                    ]}
+                    correctId="a"
+                    explanation={{
+                        zh: "每个无人机在独立执行上下文中运行。用函数返回值配合 `wait_for(handle)` 才能安全汇总结果。",
+                        en: "Each drone runs in its own isolated execution state. Return values from the worker function and gather them with `wait_for(handle)`.",
+                        de: "Jede Drohne läuft isoliert. Gib Werte aus der Worker-Funktion zurück und sammle sie mit `wait_for(handle)`.",
+                        ru: "Каждый дрон работает в изолированном контексте. Возвращайте результат из функции и получайте его через `wait_for(handle)`."
+                    }}
+                />
+            </section>
         </div>
 
         <!-- Essential Knowledge Section -->
@@ -516,6 +594,19 @@ ru: "Отладка: понимание сообщений об ошибках �
                 <p class="text-gray-600 dark:text-gray-400 mb-6">
                     {t({ zh: "准备好开始你的农场自动化之旅了吗？", en: "Ready to start your farm automation journey?", de: "Bereit für deine Farmautomatisierung?",
 ru: "Готовы начать свое путешествие по автоматизации фермы?" })}
+                    {(locale === "en" || locale === "zh") && (
+                        <>
+                            {" "}
+                            <a
+                                href={getRelativeLocaleUrl(locale, "/blog/is-it-good-for-learning-python")}
+                                class="underline text-green-700 dark:text-green-400 font-medium"
+                            >
+                                {locale === "zh"
+                                    ? "先看《编程农场》1.0 与真实 Python 3 语法差异对比 →"
+                                    : "Compare TFWR 1.0 DSL vs. real Python 3 →"}
+                            </a>
+                        </>
+                    )}
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center gap-4">
                     <a

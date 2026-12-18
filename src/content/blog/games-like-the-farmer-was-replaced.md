@@ -1,23 +1,36 @@
 ---
-title: "Games Like The Farmer Was Replaced: 13 Programming Games to Play Next"
-description: "Best games like The Farmer Was Replaced: Database Detective, Bitburner, Autonauts, CodeCombat, Human Resource Machine, 7 Billion Humans, Turing Complete, Shenzhen I/O, TIS-100, Exapunks, Screeps, Colobot and The Miner Was Replaced."
+title: "Games Like The Farmer Was Replaced: 13 Best & Free Alternatives"
+description: "13 best games like The Farmer Was Replaced (2026), including free & browser alternatives like Bitburner, CodeCombat, Autonauts, and Screeps by language."
 date: 2026-11-05
-updatedDate: 2026-11-17
+updatedDate: 2026-12-18
 ---
 
-Finished the farm and want more code-driven automation? These are the games players recommend most often in the community, grouped by what you liked about **The Farmer Was Replaced**.
+Finished the farm and want more code-driven automation? These are the **13** programming and automation games players recommend most often in the community (including 3 Zachtronics titles grouped at #8), compared by price, coding language, and platform.
 
-## Quick picks
+## Quick picks (All 13 Games Compared)
 
-| If you liked… | Play |
-|---|---|
-| More of the same, underground | **The Miner Was Replaced** (DLC) |
-| Real code, open-ended | **Bitburner**, **Screeps** |
-| Programming a farm / colony of bots | **Autonauts**, **Colobot** |
-| Learning Python or JavaScript | **CodeCombat** |
-| Solving cases with SQL queries | **Database Detective** |
-| Short logic puzzles | **Human Resource Machine**, **7 Billion Humans** |
-| Low-level / hardware | **Turing Complete**, **Shenzhen I/O**, **TIS-100**, **Exapunks** |
+| # | Game | Price | Language | Platform | Best For |
+|---|---|---|---|---|---|
+| 1 | **The Miner Was Replaced** | Paid DLC | Python-like (TFWR) | Steam, iOS & Android | More of the exact same drone loop underground |
+| 2 | **Bitburner** | **Free** | JavaScript / NetScript | **Browser** & Steam | Best free browser & Steam idle coding alternative |
+| 3 | **Autonauts** | Paid | Visual blocks | Steam, Switch | Cozy robot colony & farm automation |
+| 4 | **CodeCombat** | **Freemium** | Python, JavaScript | **Browser** | Learning beginner Python syntax in a browser |
+| 5 | **Human Resource Machine** | Paid | Assembly-like visual | Steam, Mobile, Switch | Short beginner algorithm puzzles |
+| 6 | **7 Billion Humans** | Paid | Multi-worker visual | Steam, Mobile, Switch | Parallel worker logic (like Megafarm drones) |
+| 7 | **Turing Complete** | Paid | Logic gates → Assembly | Steam | Building a CPU from scratch |
+| 8 | **Shenzhen I/O, TIS-100 & Exapunks** (3 games) | Paid | Custom Assembly | Steam | Hardcore Zachtronics optimization & leaderboards |
+| 9 | **Screeps: World** | Paid / Demo | JavaScript | **Browser** & Steam | 24/7 MMO territory automation |
+| 10 | **Colobot** | **Free (OSS)** | CBOT (C-like) | Windows, Linux, macOS | Open-source 3D robot colony programming |
+| 11 | **Database Detective: Minor Crimes Division** | Paid | SQL | Steam | Solving mystery cases with real SQL queries |
+
+## Best Free & Browser Alternatives
+
+If you searched for a **free** or **browser-based** alternative before buying on Steam:
+
+- **Bitburner (100% Free, Browser + Steam):** Zero microtransactions, runs smoothly in any desktop browser or on Steam, and lets you write real JavaScript scripts that automate hacking, servers, and stocks while offline.
+- **CodeCombat (Free Core Levels, Browser):** Plays directly in the browser with a real **Python** option, making it the easiest free bridge if you want to keep practicing Python loops and conditionals.
+- **Colobot: Gold Edition (100% Free Open-Source):** Downloadable free fan-maintained build (`colobot.info`) where you write C-like scripts for bot teams on alien planets.
+- **The Farmer Was Replaced Mobile Free Trial:** Since November 2, 2026, the official [Android & iOS release](/blog/mobile-android-online/) includes a free starter trial before unlocking the full game and Miner DLC.
 
 ## 1. The Miner Was Replaced
 
@@ -80,16 +93,18 @@ An older (now open-source) game where you program robots in a C-like language to
 
 ## FAQ
 
-**Is The Farmer Was Replaced good for learning to code?**
-Yes. The language is Python-like and introduces loops, functions and lists one at a time. CodeCombat is the best next step for real Python.
+**What is the best free browser alternative to The Farmer Was Replaced?**
+**Bitburner** is the closest 100% free browser and Steam alternative if you want open-ended script optimization (in JavaScript). If you specifically want **Python** in a browser, start with **CodeCombat**'s free levels, or download open-source **Colobot** for free offline robot coding.
+
+**Does The Farmer Was Replaced teach real Python?**
+It uses a **Python-like DSL** (`if`, `while`, `for`, `def`, lists, dicts, tuples, and `global`), which builds genuine algorithmic habits, while omitting `class`/OOP, `try/except`, list comprehensions, and external `pip` libraries. Read our full [TFWR 1.0 vs. real Python 3 language guide](/blog/is-it-good-for-learning-python/) or pair it with [VS Code setup](/blog/vscode-external-editor/) when moving to desktop Python 3.
 
 **What is the closest game to The Farmer Was Replaced?**
-Its own DLC, The Miner Was Replaced. Outside of it, Autonauts (bot farming) and Bitburner (script automation).
-
-**Are there free games like it?**
-Bitburner is free on Steam and in the browser; CodeCombat has free levels.
+Its own DLC, **The Miner Was Replaced** (bundled on mobile, paid DLC on Steam). Outside the series, **Autonauts** (bot farming) and **Bitburner** (text-script automation) scratch the same itch best.
 
 ## Related pages
 
-- [The Farmer Was Replaced mobile](/blog/mobile-android-online/)
-- [Full guide (tutorial)](/tutorial/)
+- [Is The Farmer Was Replaced good for learning Python? (1.0 Language Guide)](/blog/is-it-good-for-learning-python/)
+- [The Farmer Was Replaced mobile (Android & iOS)](/blog/mobile-android-online/)
+- [Full 1.0 guide & starter walkthrough](/tutorial/)
+- [VS Code external editor setup](/blog/vscode-external-editor/)
